@@ -1,0 +1,9 @@
+date,description,amount
+2026-11-01,"Biedronka zakupy",-45.10
+2026-11-02,Tekst,brak
+2026-11-03,Trzy miejsca po przecinku,-10.999
+2026-11-04,Zero,0.00
+2026-11-05,Pusta kwota,
+2026-11-06,Dwie kropki,-1.2.3
+2026-11-07,"Tysiące poprawne","-1,250.00"
+2026-11-08,Orlen paliwo,-199.99

@@ -1,0 +1,4 @@
+{% load static finance_tags %}<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} – Personal Finance Analyzer</title><link rel="icon" href="{% static 'finance/icon.svg' %}"><link rel="stylesheet" href="{% static 'finance/css/app.css' %}"></head>
+<body><div class="auth"><header class="auth-cover"><strong>Personal Finance Analyzer</strong><p>Zobacz, na co wydajesz pieniądze i ile możesz wydać w kolejnych miesiącach.</p></header>
+<main class="auth-form"><div>{% include "finance/_messages.html" %}{% block content %}{% endblock %}</div></main></div></body></html>

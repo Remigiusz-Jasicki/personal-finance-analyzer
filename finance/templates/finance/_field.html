@@ -1,0 +1,7 @@
+{% if field.field.widget.input_type == "radio" %}<fieldset class="segmented"><legend>{{ field.label }}</legend>{{ field }}
+{% if field.errors %}<ul class="errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</fieldset>
+{% else %}<div class="field {{ css }}{% if field.field.widget.input_type == 'checkbox' %} check{% endif %}{% if field.errors %} has-error{% endif %}">
+{% if field.field.widget.input_type == "checkbox" %}{{ field }}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+{% if field.help_text %}<div class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}{# tylko stałe teksty z kodu, nigdy dane użytkownika #}</div>{% endif %}
+{% if field.errors %}<ul class="errors" id="{{ field.auto_id }}_error">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+</div>{% endif %}

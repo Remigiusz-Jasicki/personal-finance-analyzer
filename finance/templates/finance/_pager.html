@@ -1,0 +1,5 @@
+{% load finance_tags %}{% if page.paginator.num_pages > 1 %}<nav class="pager" aria-label="Strony">
+{% if page.has_previous %}<a class="btn small" href="{% query page=page.previous_page_number %}">Poprzednia</a>{% else %}<span></span>{% endif %}
+<span class="muted">Strona {{ page.number }} z {{ page.paginator.num_pages }}</span>
+{% if page.has_next %}<a class="btn small" href="{% query page=page.next_page_number %}">Następna</a>{% else %}<span></span>{% endif %}
+</nav>{% endif %}

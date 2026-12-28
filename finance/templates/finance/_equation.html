@@ -1,0 +1,8 @@
+{% load finance_tags %}<section class="equation" aria-label="Saldo okresu">
+<dl><div><dt><span class="swatch is-income"></span>Przychody</dt><dd>{{ data.income|money:data.currency }}</dd></div>
+<div class="op" aria-hidden="true">−</div>
+<div><dt><span class="swatch is-expense"></span>Wydatki</dt><dd>{{ data.expense|money:data.currency }}</dd></div>
+<div class="op" aria-hidden="true">=</div>
+<div class="result"><dt>Saldo okresu</dt><dd{% if data.balance < 0 %} class="neg"{% endif %}>{{ data.balance|money:data.currency }}</dd></div></dl>
+{% if income_width is not None and not data.empty %}<div class="flow" aria-hidden="true"><span class="is-income" style="width:{{ income_width|stringformat:'.1f' }}%"></span><span class="is-expense" style="width:{{ expense_width|stringformat:'.1f' }}%"></span></div>{% endif %}
+</section>

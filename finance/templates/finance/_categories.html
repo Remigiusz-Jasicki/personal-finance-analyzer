@@ -1,0 +1,4 @@
+{% load finance_tags %}<div class="split"><div class="chart"><canvas data-chart="categories" data-url="{% url 'api_summary' %}{% query period=period.key %}" role="img" aria-label="Wykres pierścieniowy wydatków według kategorii"></canvas></div>
+{% if data.categories %}<div><table class="legend"><thead><tr><th>Kategoria</th><th class="num">Kwota</th><th class="num">Udział</th></tr></thead><tbody>
+{% for c in data.categories %}<tr><td><span class="swatch" data-color="{% if forloop.counter0 < 8 %}{{ c.color }}{% endif %}"></span>{{ c.name }}</td><td class="num">{{ c.amount|money:data.currency }}</td><td class="num">{{ c.share|percent }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}</div>

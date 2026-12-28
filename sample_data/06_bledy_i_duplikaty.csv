@@ -1,0 +1,10 @@
+Data;Opis;Kwota
+2026-10-01;Biedronka zakupy;-54,20
+2026-10-01;Biedronka zakupy;-54,20
+2026-02-30;Data nie istnieje;-10,00
+2026-10-03;Kwota tekstowa;abc
+2026-10-04;;-25,00
+2026-10-05;Brakuje kwoty
+2026-10-06;Zerowa kwota;0,00
+2026-10-07;Lidl zakupy;-87,15
+2026-10-08;Za dużo;-5,00;kolumn

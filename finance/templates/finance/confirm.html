@@ -1,0 +1,4 @@
+{% extends "finance/base.html" %}{% load finance_tags %}{% block title %}{{ title }}{% endblock %}
+{% block content %}<div class="page-head"><h1>{{ title }}</h1></div><form class="panel form" method="post">{% csrf_token %}{% if form %}{% include "finance/_form_errors.html" %}{% endif %}
+{% if tx %}<p><strong>{{ tx.description }}</strong><br>{{ tx.date|date:"d.m.Y" }}, {{ tx.account }}, {% include "finance/_amount.html" %}</p><input type="hidden" name="next" value="{{ back }}">{% endif %}
+<p>{{ text }}</p>{% for f in form %}{% field f %}{% endfor %}<div class="actions"><button class="btn danger">{{ submit }}</button><a class="btn" href="{{ back }}">Anuluj</a></div></form>{% endblock %}

@@ -1,0 +1,14 @@
+{% load static finance_tags %}<!doctype html>
+<html lang="pl" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>{% block title %}{% endblock %} – Personal Finance Analyzer</title>
+<link rel="icon" href="{% static 'finance/icon.svg' %}"><link rel="stylesheet" href="{% static 'finance/css/app.css' %}">
+{% block charts %}{% endblock %}<script src="{% static 'finance/js/app.js' %}" defer></script></head>
+<body><a class="skip" href="#main">Przejdź do treści</a><div class="shell">
+<header class="sidebar"><div class="sidebar-inner"><a class="brand" href="{% url 'dashboard' %}">Personal Finance Analyzer</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Główna nawigacja"><ul class="nav">{% for item in navigation %}
+<li><a href="{% url item.url %}"{% if item.active %} aria-current="page"{% endif %}>{% icon item.icon %}{{ item.label }}{% if item.count %}<span class="count" title="Do sprawdzenia">{{ item.count }}</span>{% endif %}</a></li>{% endfor %}</ul></nav>
+<div class="sidebar-foot"><span>{{ request.user.username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Wyloguj</button></form></div>
+</div></header>
+<main id="main">{% include "finance/_messages.html" %}{% block content %}{% endblock %}</main></div></body></html>

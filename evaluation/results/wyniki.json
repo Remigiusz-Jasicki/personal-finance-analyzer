@@ -1,0 +1,293 @@
+{
+  "date": "28.12.2026 12:19",
+  "environment": {
+    "system": "Linux x86_64",
+    "procesory": 12,
+    "python": "3.13.18",
+    "django": "5.2.20",
+    "postgresql": "16.16"
+  },
+  "data": {
+    "users": 5,
+    "transactions": 9987,
+    "months": 48,
+    "categories": 12,
+    "anomalies": 150,
+    "duplicates": 80
+  },
+  "import": [
+    {
+      "file": "01_przecinek_utf8.csv",
+      "total": 12,
+      "correct": 12
+    },
+    {
+      "file": "02_srednik_windows1250.csv",
+      "total": 12,
+      "correct": 12
+    },
+    {
+      "file": "03_tabulator_osobne_kwoty.csv",
+      "total": 12,
+      "correct": 12
+    },
+    {
+      "file": "04_wiersze_naglowkowe.csv",
+      "total": 12,
+      "correct": 12
+    },
+    {
+      "file": "05_kolumna_typu.csv",
+      "total": 12,
+      "correct": 12
+    },
+    {
+      "file": "06_bledy_i_duplikaty.csv",
+      "total": 9,
+      "correct": 9
+    },
+    {
+      "file": "07_brak_kolumny_kwoty.csv",
+      "total": 1,
+      "correct": 1
+    },
+    {
+      "file": "08a_transfer_rachunek_A.csv",
+      "total": 2,
+      "correct": 2
+    },
+    {
+      "file": "08b_transfer_rachunek_B.csv",
+      "total": 1,
+      "correct": 1
+    },
+    {
+      "file": "09_niepoprawne_daty.csv",
+      "total": 8,
+      "correct": 8
+    },
+    {
+      "file": "10_nieprawidlowe_kwoty.csv",
+      "total": 8,
+      "correct": 8
+    },
+    {
+      "file": "11_duplikaty.csv",
+      "total": 5,
+      "correct": 5
+    }
+  ],
+  "finance": {
+    "Suma przychodów": [
+      15,
+      15
+    ],
+    "Suma wydatków": [
+      15,
+      15
+    ],
+    "Saldo": [
+      15,
+      15
+    ],
+    "Agregacje miesięczne": [
+      315,
+      315
+    ],
+    "Agregacje według kategorii": [
+      135,
+      135
+    ],
+    "Udziały procentowe": [
+      135,
+      135
+    ],
+    "Wykluczenie transferów": [
+      15,
+      15
+    ]
+  },
+  "forecast": [
+    {
+      "horizon": 1,
+      "method": "Naiwna",
+      "origins": 19,
+      "mae": 984.7379999999999,
+      "rmse": 1330.174,
+      "mase": 1.0013999999999998,
+      "wins": 2
+    },
+    {
+      "horizon": 1,
+      "method": "Sezonowa naiwna",
+      "origins": 19,
+      "mae": 972.8340000000001,
+      "rmse": 1321.5279999999998,
+      "mase": 0.9925999999999998,
+      "wins": 1
+    },
+    {
+      "horizon": 1,
+      "method": "Holt-Winters",
+      "origins": 19,
+      "mae": 966.642,
+      "rmse": 1241.0880000000002,
+      "mase": 0.9754000000000002,
+      "wins": 2
+    },
+    {
+      "horizon": 3,
+      "method": "Naiwna",
+      "origins": 19,
+      "mae": 1102.694,
+      "rmse": 1503.906,
+      "mase": 1.1254,
+      "wins": 1
+    },
+    {
+      "horizon": 3,
+      "method": "Sezonowa naiwna",
+      "origins": 19,
+      "mae": 991.5220000000002,
+      "rmse": 1364.356,
+      "mase": 1.0208,
+      "wins": 2
+    },
+    {
+      "horizon": 3,
+      "method": "Holt-Winters",
+      "origins": 19,
+      "mae": 990.1700000000001,
+      "rmse": 1298.188,
+      "mase": 1.0152,
+      "wins": 2
+    },
+    {
+      "horizon": 6,
+      "method": "Naiwna",
+      "origins": 19,
+      "mae": 1218.396,
+      "rmse": 1653.6619999999998,
+      "mase": 1.2391999999999999,
+      "wins": 1
+    },
+    {
+      "horizon": 6,
+      "method": "Sezonowa naiwna",
+      "origins": 19,
+      "mae": 981.266,
+      "rmse": 1368.152,
+      "mase": 1.0091999999999999,
+      "wins": 3
+    },
+    {
+      "horizon": 6,
+      "method": "Holt-Winters",
+      "origins": 19,
+      "mae": 1025.6680000000001,
+      "rmse": 1337.6599999999999,
+      "mase": 1.0508,
+      "wins": 1
+    }
+  ],
+  "anomalies": [
+    {
+      "method": "IQR",
+      "flagged": 415,
+      "tp": 106,
+      "fp": 309,
+      "fn": 44,
+      "precision": 0.25542168674698795,
+      "recall": 0.7066666666666667,
+      "by_kind": {
+        "kwota": [
+          68,
+          70
+        ],
+        "kwota_subtelna": [
+          12,
+          30
+        ],
+        "nietypowy_termin": [
+          1,
+          25
+        ],
+        "nowy_odbiorca": [
+          25,
+          25
+        ]
+      }
+    },
+    {
+      "method": "Isolation Forest",
+      "flagged": 188,
+      "tp": 51,
+      "fp": 137,
+      "fn": 99,
+      "precision": 0.2712765957446808,
+      "recall": 0.34,
+      "by_kind": {
+        "kwota": [
+          23,
+          70
+        ],
+        "kwota_subtelna": [
+          0,
+          30
+        ],
+        "nietypowy_termin": [
+          3,
+          25
+        ],
+        "nowy_odbiorca": [
+          25,
+          25
+        ]
+      }
+    }
+  ],
+  "performance": {
+    "imports": [
+      {
+        "saved": 5000,
+        "steps": {
+          "Wczytanie i rozpoznanie": 0.10807579999982408,
+          "Walidacja i podgląd": 0.4026570000000902,
+          "Zapis do bazy": 1.1814275000001544
+        },
+        "total": 1.6921603000000687
+      },
+      {
+        "saved": 5000,
+        "steps": {
+          "Wczytanie i rozpoznanie": 0.0925718000003144,
+          "Walidacja i podgląd": 0.5852003999998487,
+          "Zapis do bazy": 1.5069791000000805
+        },
+        "total": 2.1847513000002436
+      }
+    ],
+    "pages": [
+      {
+        "period": "Bieżący miesiąc",
+        "first": 0.06285180000031687,
+        "median": 0.05176769999980024,
+        "max": 0.06285180000031687
+      },
+      {
+        "period": "Ostatnie 12 miesięcy",
+        "first": 0.09269850000009683,
+        "median": 0.09394620000011855,
+        "max": 0.10232949999999619
+      },
+      {
+        "period": "Całe 48 miesięcy",
+        "first": 0.1755803000000924,
+        "median": 0.17536359999985507,
+        "max": 0.3217660000000251
+      }
+    ],
+    "transactions": 10000,
+    "repeats": 7
+  }
+}

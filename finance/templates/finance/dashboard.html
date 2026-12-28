@@ -1,0 +1,21 @@
+{% extends "finance/chart_base.html" %}{% load finance_tags %}{% block title %}Pulpit główny{% endblock %}
+{% block content %}<div class="page-head"><h1>Pulpit główny</h1><div class="actions"><a class="btn" href="{% url 'import' %}">Importuj CSV</a><a class="btn primary" href="{% url 'transaction_new' %}">Dodaj transakcję</a></div></div>
+{% if not has_accounts %}<section class="panel"><h2>Zacznij od dodania rachunku</h2><p style="margin-top:8px">Potem dodasz transakcje ręcznie albo zaimportujesz je z pliku CSV, a tutaj zobaczysz podsumowanie.</p><a class="btn primary" href="{% url 'account_new' %}">Dodaj rachunek</a></section>
+{% else %}{% include "finance/_period.html" %}{% include "finance/_equation.html" %}
+<div class="grid-wide stretch"><section class="panel"><div class="panel-head"><h2>Wydatki według kategorii</h2><a href="{% url 'analysis' %}{% query period=period.key %}">Pełna analiza</a></div>{% include "finance/_categories.html" %}</section>
+<div><section class="panel"><div class="panel-head"><h2>Budżet, {{ budget_label }}</h2><a href="{% url 'budgets' %}?month={{ budget_month|date:'Y-m' }}">Wszystkie budżety</a></div>
+{% if budget.rows %}<p>Wydano <strong>{{ budget.spent|money:budget.currency }}</strong> z {{ budget.limit|money:budget.currency }} ({{ budget.percent|percent }}).{% if budget.over %} <span class="badge bad">Przekroczone limity: {{ budget.over }}</span>{% endif %}</p>
+{% for r in budget.rows|slice:":4" %}<div class="budget-row"><span>{{ r.name }}</span><span class="nowrap">{{ r.percent|percent }}</span><div class="meter"><span class="{{ r.state }}" style="width:{{ r.bar|stringformat:'.1f' }}%"></span></div></div>{% endfor %}
+{% else %}<div class="empty"><p>Nie masz limitów na ten miesiąc.</p><a class="btn small" href="{% url 'budget_new' %}?month={{ budget_month|date:'Y-m' }}">Dodaj budżet</a></div>{% endif %}</section>
+<section class="panel"><div class="panel-head"><h2>Nietypowe transakcje</h2><a href="{% url 'anomalies' %}">Przejdź do anomalii</a></div>
+<dl class="facts"><div><dt>Wykryte łącznie</dt><dd>{{ anomaly_count }}</dd></div><div><dt>Do sprawdzenia</dt><dd>{{ anomaly_pending }}</dd></div></dl></section></div></div>
+<div class="grid-wide stretch"><section class="panel"><h2 style="margin-bottom:14px">Zmiany wydatków w czasie</h2><div class="chart"><canvas data-chart="expenses" data-url="{% url 'api_summary' %}{% query period=period.key %}" role="img" aria-label="Wykres liniowy wydatków w czasie"></canvas></div></section>
+<section class="panel"><div class="panel-head"><h2>Prognoza wydatków</h2><a href="{% url 'forecast' %}">Prognozowanie</a></div>
+{% if forecast %}<p class="muted">{{ forecast.run.category|default:"Wszystkie wydatki" }}, {{ forecast.run.account|default:"wszystkie rachunki" }}. Metoda: {{ forecast.rows.0.get_method_display }}{% if forecast.is_best %}, najdokładniejsza w porównaniu{% endif %}.</p>
+<table><thead><tr><th>Miesiąc</th><th class="num">Przewidywana kwota</th></tr></thead><tbody>{% for r in forecast.rows %}<tr><td>{{ r.forecast_month|date:"F Y"|lower }}</td><td class="num"><strong>{{ r.predicted_amount|money:forecast.run.currency }}</strong></td></tr>{% endfor %}</tbody></table>
+<p class="muted small" style="margin:10px 0 0">Obliczono {{ forecast.run.created_at|date:"d.m.Y H:i" }}.</p>
+{% else %}<div class="empty"><p>Nie ma jeszcze żadnej prognozy.</p><a class="btn small" href="{% url 'forecast' %}">Oblicz prognozę</a></div>{% endif %}</section></div>
+<section class="panel"><div class="panel-head"><h2>Ostatnie transakcje w okresie</h2><a href="{% url 'transactions' %}">Wszystkie transakcje</a></div>
+{% if recent %}<table class="stack"><thead><tr><th>Data</th><th>Opis</th><th>Kategoria</th><th>Rachunek</th><th class="num">Kwota</th></tr></thead><tbody>
+{% for tx in recent %}<tr><td class="nowrap">{{ tx.date|date:"d.m.Y" }}</td><td class="desc"><a href="{% url 'transaction' tx.pk %}">{{ tx.description }}</a></td><td>{% if tx.is_transfer %}<span class="badge">Transfer</span>{% else %}{{ tx.category|default:"–" }}{% endif %}</td><td>{{ tx.account }}</td><td class="num">{% include "finance/_amount.html" %}</td></tr>{% endfor %}</tbody></table>
+{% else %}<div class="empty"><p>W tym okresie nie ma transakcji. Zmień okres albo dodaj transakcję.</p></div>{% endif %}</section>{% endif %}{% endblock %}

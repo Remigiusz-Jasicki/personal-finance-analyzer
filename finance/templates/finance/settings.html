@@ -1,0 +1,4 @@
+{% extends "finance/base.html" %}{% load finance_tags %}{% block title %}Ustawienia konta{% endblock %}
+{% block content %}<div class="page-head"><h1>Ustawienia konta</h1></div><form class="panel form" method="post">{% csrf_token %}{% include "finance/_form_errors.html" %}{% for f in form %}{% field f %}{% endfor %}<button class="btn primary">Zapisz zmiany</button></form>
+<section class="panel form"><h2>Hasło</h2><p style="margin-top:6px">Przechowujemy tylko jego bezpieczny skrót (hash).</p><a class="btn" href="{% url 'password_change' %}">Zmień hasło</a></section>
+<section class="panel form"><h2>Usunięcie konta</h2><p style="margin-top:6px">Usuwa trwale profil i wszystkie dane finansowe.</p><a class="btn danger" href="{% url 'profile_delete' %}">Usuń konto</a></section>{% endblock %}

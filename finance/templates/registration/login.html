@@ -1,0 +1,4 @@
+{% extends "registration/auth_base.html" %}{% load finance_tags %}{% block title %}Logowanie{% endblock %}
+{% block content %}<h1>Zaloguj się</h1><form method="post">{% csrf_token %}{% include "finance/_form_errors.html" %}
+{% for f in form %}{% field f %}{% endfor %}<input type="hidden" name="next" value="{{ next }}"><button class="btn primary">Zaloguj się</button></form>
+<p style="margin-top:20px">Nie masz konta? <a href="{% url 'register' %}">Zarejestruj się</a></p>{% endblock %}

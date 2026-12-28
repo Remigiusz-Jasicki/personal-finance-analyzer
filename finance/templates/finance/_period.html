@@ -1,0 +1,12 @@
+{% load finance_tags %}<form class="filters panel" method="get">
+<div class="field"><label for="f-period">Okres</label><select id="f-period" name="period" data-custom=".custom-range" data-autosubmit>
+{% for key, label in periods %}<option value="{{ key }}"{% if key == period.key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+<div class="field custom-range"><label for="f-start">Od</label><input id="f-start" type="date" name="start" value="{{ period.start|date:'Y-m-d' }}"></div>
+<div class="field custom-range"><label for="f-end">Do</label><input id="f-end" type="date" name="end" value="{{ period.end|date:'Y-m-d' }}"></div>
+<div class="field"><label for="f-account">Rachunek</label><select id="f-account" name="account" data-submit><option value="">Wszystkie rachunki</option>
+{% for a in accounts %}<option value="{{ a.pk }}"{% if a == account %} selected{% endif %}>{{ a.name }}</option>{% endfor %}</select></div>
+{% if granularity %}<div class="field"><label for="f-gran">Grupowanie</label><select id="f-gran" name="granularity" data-submit>
+<option value="month"{% if data.granularity == 'month' %} selected{% endif %}>Miesięczne</option><option value="week"{% if data.granularity == 'week' %} selected{% endif %}>Tygodniowe</option></select></div>{% endif %}
+<button class="btn">Pokaż</button></form>
+{% if period.error %}<div class="notice error" role="alert">{{ period.error }}</div>{% endif %}
+{% if data.skipped_accounts %}<div class="notice">Sumy obejmują rachunki w walucie {{ data.currency }}. Pominięte: {{ data.skipped_accounts|join:", " }}. Aby je zobaczyć, wybierz konkretny rachunek.</div>{% endif %}

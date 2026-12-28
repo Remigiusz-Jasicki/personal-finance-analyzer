@@ -1,0 +1,1 @@
+{% load finance_tags %}<span class="amount {% if tx.is_transfer %}transfer{% elif tx.flow == 'in' %}in{% endif %}">{{ tx.signed_amount|signed:tx.account.currency }}</span>

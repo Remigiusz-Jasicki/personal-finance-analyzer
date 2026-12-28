@@ -1,0 +1,32 @@
+# Konfiguracja do pracy lokalnej. Hasło bazy i ALLOW_TEST_DATA=true nie nadają się do publicznego serwera.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: finance
+      POSTGRES_USER: finance
+      POSTGRES_PASSWORD: finance
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finance -d finance"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build: .
+    environment:
+      DEBUG: "false"
+      ALLOW_TEST_DATA: "true"
+      SECRET_KEY_FILE: /app/private/secret_key
+      DB_HOST: db
+    volumes:
+      - ./evaluation:/app/evaluation  # etykiety i wyniki pomiarów
+      - private:/app/private          # klucz aplikacji
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  dbdata:
+  private:

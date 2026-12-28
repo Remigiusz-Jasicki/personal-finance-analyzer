@@ -1,0 +1,11 @@
+{% extends "finance/base.html" %}{% load finance_tags %}{% block title %}{% if tx %}Edytuj transakcję{% else %}Nowa transakcja{% endif %}{% endblock %}
+{% block content %}<div class="page-head"><h1>{% if tx %}Edytuj transakcję{% else %}Nowa transakcja{% endif %}</h1></div>
+<form class="panel form" method="post" data-transaction-form>{% csrf_token %}{% include "finance/_form_errors.html" %}<input type="hidden" name="next" value="{{ back }}">
+{% if form.duplicate %}<div class="notice warning">Podobna transakcja: <a href="{% url 'transaction' form.duplicate.pk %}">{{ form.duplicate.description }}, {{ form.duplicate.date|date:"d.m.Y" }}</a></div>{% endif %}
+{% field form.transaction_type %}{% field form.account %}
+{% if form.to_account %}<div data-only="transfer">{% field form.to_account %}</div>{% endif %}
+{% field form.date %}{% field form.amount %}{% if form.to_amount %}<div data-received>{% field form.to_amount %}</div>{% endif %}
+{% field form.description %}{% if form.category %}<div data-only="regular">{% field form.category %}</div>{% endif %}
+{% if form.duplicate %}{% field form.allow_duplicate %}{% endif %}
+{% if tx.is_transfer %}<p class="muted small">Zmiana kwoty obejmie też drugą stronę transferu w tej samej walucie.</p>{% endif %}
+<div class="actions"><button class="btn primary">{% if tx %}Zapisz zmiany{% else %}Dodaj transakcję{% endif %}</button><a class="btn" href="{{ back }}">Anuluj</a></div></form>{% endblock %}

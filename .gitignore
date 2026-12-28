@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+staticfiles/*
+!staticfiles/.gitkeep
+.idea/
+.vscode/
+evaluation/reference/*
+!evaluation/reference/.gitkeep
